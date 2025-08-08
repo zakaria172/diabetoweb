@@ -1,0 +1,34 @@
+<!-- <link rel="stylesheet" href="/static/style.css"> -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Inscription Médecin</title>
+    <link rel="stylesheet" href="/static/static.css" />
+</head>
+<body>
+    <h1>Inscription Médecin</h1>
+
+   
+        <p style="color:red;"></p>
+    
+
+    <form method="post" action="/register">
+        <label>Nom d'utilisateur :</label><br />
+        <input type="text" name="username" required /><br /><br />
+
+        <label>Email :</label><br />
+        <input type="email" name="email" required /><br /><br />
+
+        <label>Mot de passe :</label><br />
+        <input type="password" name="password" required /><br /><br />
+
+        <label>Confirmer mot de passe :</label><br />
+        <input type="password" name="confirm_password" required /><br /><br />
+
+        <button type="submit">S'inscrire</button>
+    </form>
+
+    <p>Vous avez déjà un compte ? <a href="/login">Se connecter</a></p>
+</body>
+</html>

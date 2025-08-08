@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Ajouter un patient - Prédiction Diabète</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { max-width: 400px; }
+        label { display: block; margin-top: 10px; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 10px 15px; }
+        .result { margin-top: 20px; font-weight: bold; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Ajouter un patient et prédire le risque de diabète</h1>
+    <form method="POST" action="/submit">
+        <label for="name">Nom du patient :</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="age">Âge :</label>
+        <input type="number" id="age" name="age" min="0" max="120" required />
+
+        <label for="sex">Sexe :</label>
+        <select id="sex" name="sex" required>
+            <option value="">--Choisir--</option>
+            <option value="M">Masculin</option>
+            <option value="F">Féminin</option>
+        </select>
+
+        <label for="glucose">Glucose :</label>
+        <input type="number" id="glucose" name="glucose" step="0.1" required />
+
+        <label for="bmi">IMC (BMI) :</label>
+        <input type="number" id="bmi" name="bmi" step="0.1" required />
+
+        <label for="bloodpressure">Pression artérielle :</label>
+        <input type="number" id="bloodpressure" name="bloodpressure" step="0.1" required />
+
+        <label for="pedigree">Indice de pedigree :</label>
+        <input type="number" id="pedigree" name="pedigree" step="0.001" required />
+
+        <button type="submit">Prédire le risque</button>
+    </form>
+
+    <!-- Affichage conditionnel du résultat -->
+    {% if prediction is defined %}
+        <div class="result">
+            {% if prediction == 1 %}
+                <p class="error">⚠️ Risque de diabète : POSITIF</p>
+            {% else %}
+                <p class="success">✅ Risque de diabète : NÉGATIF</p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if error_message is defined %}
+        <div class="error">{{ error_message }}</div>
+    {% endif %}
+</body>
+</html>
